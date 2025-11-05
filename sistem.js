@@ -1,0 +1,36 @@
+document.addEventListener("DOMContentLoaded", function () {
+        const inputField = document.getElementById("inputField");
+        const keypadButtons = document.querySelectorAll(".angka, .operator");
+        const clearButton = document.getElementById("clear");
+        const backspaceButton = document.getElementById("backspace");
+        const resultButton = document.getElementById("result");
+
+        // Mengatur event Listener untuk tombol angka dan operator
+
+        keypadButtons.forEach((button) => {
+            button.addEventListener("click", function () {
+                const value = button.value;
+                inputField.value += value;
+        });
+    });
+
+        // Mengatur event Listener untuk tombol AC (Clear) clearButton.addEventListener("click", function () { inputField.value = "";
+        clearButton.addEventListener("click", function () {
+            inputField.value = "";
+        })
+
+        // Mengatur event Listener untuk tombol CE (Backspace) backspaceButton.addEventListener("click", function () { inputField.value = parseFloat(inputField.value); inputField.value = inputField.value.slice(0, -1);
+        backspaceButton.addEventListener("click", function () {
+            inputField.value = parseFloat(inputField.value);
+            inputField.value = inputField.value.slice(0, -1);
+        });
+
+        // Mengatur event Listener untuk tombol hasil (=) resultButton.addEventListener("click", function () {
+        resultButton.addEventListener("click", function () {
+        try {
+            inputField.value = eval(inputField.value);
+        } catch (error) {
+        inputField.value = "Error"; 
+        }
+    });
+});
